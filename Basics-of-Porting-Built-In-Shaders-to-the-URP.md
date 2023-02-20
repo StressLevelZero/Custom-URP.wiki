@@ -47,7 +47,7 @@ First off is unity stopped using NVidia's Cg as its shading language and switche
 
 </details>
 
-Next thing to do is give the singular pass some necessary tags. The scriptable render pipeline, and by extension the URP, only executes specifically tagged passes. If the pass has no lightmode tag, it just assumes its the forward pass which may or may not work depending on the situation. This also means custom multi-pass shaders don't work. So no more 50 pass fur shaders. Add the following to the beginning of the pass:
+Next thing to do is give the singular pass some necessary tags. The scriptable render pipeline, and by extension the URP, executes specifically tagged passes at certain points in the render pipeline. If the pass has no lightmode tag, it just assumes its a forward pass which may or may not work depending on the situation. Add the following to the beginning of the pass:
 
 ```
 Pass
